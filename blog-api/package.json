@@ -1,0 +1,20 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@mikro-orm/core": "^7.1.9",
+    "@mikro-orm/sqlite": "^7.1.9",
+    "fastify": "^5.11.0"
+  },
+  "devDependencies": {
+    "@mikro-orm/cli": "^7.1.10",
+    "@types/node": "^26.1.2",
+    "tsx": "^4.23.5",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/server.ts",
+    "test": "vitest"
+  }
+}
