@@ -4,7 +4,9 @@
     "moduleResolution": "NodeNext",
     "target": "ES2024",
     "strict": true,
-    "outDir": "/src"
+    "outDir": "/src",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
   },
   "include": [
     "./src/**/*.ts"
