@@ -6,7 +6,7 @@ import { ArticleEntity } from "./article.entity.js";
 
 @Entity()
 
-export class Tag extends BaseSchema {
+export class TagSchema extends BaseSchema {
  @Property({type:'string'})
   name!:string;
   @ManyToMany(() => ArticleEntity, article => article.tags,{mappedBy:'tags'})

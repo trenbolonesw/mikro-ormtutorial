@@ -1,9 +1,10 @@
-import {Entity,Property,ManyToOne, ManyToMany} from '@mikro-orm/decorators/legacy'
+import {Entity,Property,ManyToOne, ManyToMany,OneToMany} from '@mikro-orm/decorators/legacy'
 
 import { BaseSchema } from '../common/base.entity.js'
 import { UserSchema } from '../user/user.entity.js';
-import { Tag } from './tag.entity.js';
+import { TagSchema } from './tag.entity.js';
 import { Collection } from '@mikro-orm/core';
+import { CommentSchema } from './comment.entity.js';
 function convertToSlug(text: string) {
   return text.toLowerCase()
              .replace(/[^\w ]+/g, '')
@@ -26,6 +27,9 @@ export class ArticleEntity extends BaseSchema{
      @ManyToOne(() => UserSchema)
      author!:UserSchema
 
-     @ManyToMany(()=>Tag)
-     tags = new Collection<Tag>(this)
+     @ManyToMany(()=>TagSchema)
+     tags = new Collection<TagSchema>(this)
+
+     @OneToMany(() => CommentSchema,comment => comment.article,{mappedBy:'article',eager:true,orphanRemoval:true})
+     comment = new Collection<CommentSchema>(this)
 }
